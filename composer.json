@@ -1,0 +1,73 @@
+{
+  "name": "audunru/monolog-ntfy",
+  "description": "Monolog handler that uses a HTTP client to send log messages to ntfy",
+  "keywords": [
+    "laravel",
+    "monolog",
+    "ntfy",
+    "psr"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Audun Rundberg",
+      "email": "audun@rundberg.no"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "laravel/framework": "^13.0",
+    "spatie/laravel-package-tools": "^1.9"
+  },
+  "require-dev": {
+    "laravel/pint": "^1.0",
+    "orchestra/testbench": "^11.0",
+    "php-coveralls/php-coveralls": "^2.2",
+    "phpmd/phpmd": "^3.0",
+    "phpunit/phpunit": "^12.0"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "policy": {
+      "cooldown": {
+        "period": "7 days"
+      }
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "audunru\\MonologNtfy\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "audunru\\MonologNtfy\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "audunru\\MonologNtfy\\MonologNtfyProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": [
+      "php ./vendor/bin/phpunit"
+    ],
+    "test-with-coverage": [
+      "XDEBUG_MODE=coverage php ./vendor/bin/phpunit --coverage-clover build/logs/clover.xml"
+    ],
+    "fix": [
+      "./vendor/bin/pint"
+    ],
+    "verify": [
+      "./vendor/bin/pint --test",
+      "php ./vendor/bin/phpmd analyze --format ansi --ruleset phpmd-ruleset.xml config src tests",
+      "php ./vendor/bin/phpunit"
+    ]
+  }
+}
